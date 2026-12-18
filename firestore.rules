@@ -1,0 +1,158 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidSavedPlace(data) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.placeType in ['HOME', 'WORK', 'FAVOURITE'] &&
+             data.name is string &&
+             data.name.size() >= 1 &&
+             data.name.size() <= 100 &&
+             data.address is string &&
+             data.address.size() <= 200 &&
+             data.latitude is number &&
+             data.latitude >= -90.0 &&
+             data.latitude <= 90.0 &&
+             data.longitude is number &&
+             data.longitude >= -180.0 &&
+             data.longitude <= 180.0;
+    }
+
+    function isValidFavouriteRoute(data) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.originName is string &&
+             data.originName.size() >= 1 &&
+             data.originName.size() <= 120 &&
+             data.originLat is number &&
+             data.originLat >= -90.0 &&
+             data.originLat <= 90.0 &&
+             data.originLon is number &&
+             data.originLon >= -180.0 &&
+             data.originLon <= 180.0 &&
+             data.destinationName is string &&
+             data.destinationName.size() >= 1 &&
+             data.destinationName.size() <= 120 &&
+             data.destinationLat is number &&
+             data.destinationLat >= -90.0 &&
+             data.destinationLat <= 90.0 &&
+             data.destinationLon is number &&
+             data.destinationLon >= -180.0 &&
+             data.destinationLon <= 180.0 &&
+             data.routeSummary is string &&
+             data.routeSummary.size() >= 1 &&
+             data.routeSummary.size() <= 120;
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.displayName is string &&
+             data.displayName.size() <= 100 &&
+             data.email is string &&
+             data.email.size() <= 150 &&
+             data.preferredLanguage in ['en', 'lt'] &&
+             data.defaultMapLayer in ['NORMAL', 'SATELLITE', 'TERRAIN'];
+    }
+
+    match /users/{userId}/saved_places/{placeId} {
+      allow get: if isOwner(userId) && isValidId(placeId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidId(placeId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'placeType', 'name', 'address', 'latitude', 'longitude', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'placeType', 'name', 'address', 'latitude', 'longitude', 'createdAt', 'updatedAt']) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidSavedPlace(incoming());
+      allow update: if isOwner(userId) &&
+                       isValidId(placeId) &&
+                       isValidSavedPlace(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['placeType', 'name', 'address', 'latitude', 'longitude', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(placeId);
+    }
+
+    match /users/{userId}/favourite_routes/{favId} {
+      allow get: if isOwner(userId) && isValidId(favId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidId(favId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'originName', 'originLat', 'originLon', 'destinationName', 'destinationLat', 'destinationLon', 'routeSummary', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'originName', 'originLat', 'originLon', 'destinationName', 'destinationLat', 'destinationLon', 'routeSummary', 'createdAt', 'updatedAt']) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidFavouriteRoute(incoming());
+      allow update: if isOwner(userId) &&
+                       isValidId(favId) &&
+                       isValidFavouriteRoute(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['originName', 'originLat', 'originLon', 'destinationName', 'destinationLat', 'destinationLon', 'routeSummary', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(favId);
+    }
+
+    match /users/{userId}/profile/{docId} {
+      allow get: if isOwner(userId) && isValidId(docId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidId(docId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'email', 'preferredLanguage', 'defaultMapLayer', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'email', 'preferredLanguage', 'defaultMapLayer', 'createdAt', 'updatedAt']) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidUserProfile(incoming());
+      allow update: if isOwner(userId) &&
+                       isValidId(docId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'preferredLanguage', 'defaultMapLayer', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(docId);
+    }
+  }
+}

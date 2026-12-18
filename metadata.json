@@ -1,0 +1,6 @@
+{
+  "name": "KaunasGo",
+  "description": "Kaunas & Lithuania public transport journey planner, live MapLibre transit map, Eismo Info / Meteo.lt conditions, and saved favourites.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

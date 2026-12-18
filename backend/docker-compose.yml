@@ -1,0 +1,45 @@
+services:
+  otp2:
+    image: opentripplanner/opentripplanner:2.7.0_2025-02-12T15-16
+    container_name: kaunasgo-otp2
+    restart: unless-stopped
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx4g -XX:+UseG1GC"
+    volumes:
+      - ./otp2/data:/var/opentripplanner
+    command: ["--load", "/var/opentripplanner"]
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  proxy:
+    build:
+      context: ./proxy
+    container_name: kaunasgo-proxy
+    restart: unless-stopped
+    depends_on:
+      - otp2
+    environment:
+      OTP_BASE_URL: "http://otp2:8080/otp/gtfs/v1"
+      DAILY_BUDGET_CAP: "3000"
+      FIREBASE_PROJECT_ID: "gen-lang-client-0907441769"
+      REQUIRE_AUTH: "true"
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  caddy:
+    image: caddy:2.8-alpine
+    container_name: kaunasgo-caddy
+    restart: unless-stopped
+    depends_on:
+      - proxy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

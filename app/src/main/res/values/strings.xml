@@ -1,0 +1,206 @@
+<resources>
+    <string name="app_name">KaunasGo</string>
+
+    <!-- Navigation -->
+    <string name="nav_plan">Plan</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_favourites">Favourites</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Authentication -->
+    <string name="auth_title">KaunasGo</string>
+    <string name="auth_subtitle">Live Kaunas &amp; Lithuania transit, multimodal routing, and road conditions.</string>
+    <string name="auth_gate_notice">Sign in with Google or Email to unlock live transit updates, journey planning, and saved places.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_tab_sign_in">Sign In</string>
+    <string name="auth_tab_register">Register</string>
+    <string name="auth_email_label">Email address</string>
+    <string name="auth_password_label">Password</string>
+    <string name="auth_confirm_password_label">Confirm password</string>
+    <string name="auth_sign_in_email">Sign in with Email</string>
+    <string name="auth_create_account">Create Account</string>
+    <string name="auth_forgot_password">Forgot password?</string>
+    <string name="auth_reset_sent">Password reset link sent to %1$s.</string>
+    <string name="auth_verification_sent">Verification email sent. Please check your inbox.</string>
+    <string name="auth_error_invalid_email">Please enter a valid email address.</string>
+    <string name="auth_error_short_password">Password must be at least 8 characters.</string>
+    <string name="auth_error_weak_password">Please choose a stronger password with at least 8 characters.</string>
+    <string name="auth_error_password_mismatch">Passwords do not match.</string>
+    <string name="auth_error_wrong_credentials">The email or password is incorrect. Please check your details and try again.</string>
+    <string name="auth_error_user_not_found">We couldn\'t find an account with this email. Please register first.</string>
+    <string name="auth_error_user_disabled">This account is currently unavailable. Please contact support.</string>
+    <string name="auth_error_email_in_use">An account with this email already exists. Try signing in instead.</string>
+    <string name="auth_error_too_many_requests">Too many failed attempts. Please wait a few minutes and try again.</string>
+    <string name="auth_error_network">Unable to connect. Please check your internet connection and try again.</string>
+    <string name="auth_error_email_not_enabled">Email sign-in is currently unavailable. Please use Google Sign-In or contact support.</string>
+    <string name="auth_error_cancelled">Sign-in was cancelled. Try again to continue.</string>
+    <string name="auth_error_generic">We couldn\'t sign you in right now. Please try again.</string>
+    <string name="auth_privacy_note">Live transit and travel updates load securely after you sign in.</string>
+    <string name="auth_password_show_cd">Show password</string>
+    <string name="auth_password_hide_cd">Hide password</string>
+
+    <!-- Journey Search (Screen 1) -->
+    <string name="search_open_map">Open Map</string>
+    <string name="search_origin_label">From</string>
+    <string name="search_destination_label">Destination</string>
+    <string name="search_my_location">My Location (Kaunas)</string>
+    <string name="search_choose_destination">Choose stop or destination</string>
+    <string name="search_saved_places">Saved places</string>
+    <string name="search_departure">Departure</string>
+    <string name="search_arrival">Arrival</string>
+    <string name="search_now">Now</string>
+    <string name="search_plus_5m">+5 min</string>
+    <string name="search_plus_10m">+10 min</string>
+    <string name="search_plus_15m">+15 min</string>
+    <string name="search_plan_journey">PLAN JOURNEY</string>
+    <string name="search_favourites">FAVOURITES</string>
+    <string name="search_swap_cd">Swap origin and destination</string>
+    <string name="search_clear_cd">Clear location</string>
+    <string name="search_home_label">Home</string>
+    <string name="search_work_label">Work</string>
+    <string name="search_no_saved_places">Save Home or Work in Favourites for one-tap routing.</string>
+    <string name="search_select_destination_prompt">Please select a destination to plan your journey.</string>
+
+    <!-- Location Picker -->
+    <string name="picker_title">Choose location</string>
+    <string name="picker_hint">Search Kaunas stops, routes, or addresses</string>
+    <string name="picker_use_current">Use current GPS location</string>
+    <string name="picker_recent">Recent &amp; popular Kaunas stops</string>
+    <string name="picker_empty">No matching stops found in Kaunas.</string>
+    <string name="picker_back_cd">Navigate back</string>
+
+    <!-- Journey Results (Screen 2) -->
+    <string name="results_edit_route">Edit route</string>
+    <string name="results_arrives_in">Arrives in:</string>
+    <string name="results_min_unit">min</string>
+    <string name="results_leaves_at">Leaves at %1$s</string>
+    <string name="results_arrives_at">Arrives at %1$s</string>
+    <string name="results_transfers_zero">Direct</string>
+    <string name="results_transfers_count">%1$d transfers</string>
+    <string name="results_transfers_one">1 transfer</string>
+    <string name="results_walk_distance">Walk %1$dm</string>
+    <string name="results_duration_total">Total %1$d min</string>
+    <string name="results_badge_live">LIVE</string>
+    <string name="results_badge_scheduled">Scheduled</string>
+    <string name="results_loading">Calculating best Kaunas connections…</string>
+    <string name="results_empty">No transit routes found for this selection. Try another stop or departure time.</string>
+    <string name="results_retry">Retry</string>
+    <string name="results_save_favourite">Save journey</string>
+    <string name="results_saved_toast">Saved to Favourites</string>
+
+    <!-- Journey Details (Screen 3) -->
+    <string name="details_start">Start</string>
+    <string name="details_walk_meters">Walk %1$dm</string>
+    <string name="details_about_min">About %1$d min</string>
+    <string name="details_bus_stop">Bus stop</string>
+    <string name="details_trolley_stop">Trolleybus stop</string>
+    <string name="details_bus_line">Bus %1$s</string>
+    <string name="details_trolley_line">Trolleybus %1$s</string>
+    <string name="details_towards">Towards %1$s</string>
+    <string name="details_stops_count">%1$d stops</string>
+    <string name="details_exit_stop">Exit stop</string>
+    <string name="details_destination">Destination</string>
+    <string name="details_walk_estimate_tag">Walking estimate</string>
+    <string name="details_live_tag">Predicted (Live)</string>
+    <string name="details_scheduled_tag">Scheduled timetable</string>
+
+    <!-- Live Map & Filtering -->
+    <string name="map_search_hint">Search stops, places, or routes…</string>
+    <string name="map_filter_all">All</string>
+    <string name="map_filter_bus">Buses</string>
+    <string name="map_filter_trolley">Trolleybuses</string>
+    <string name="map_filter_weather">Road Weather</string>
+    <string name="map_filter_restrictions">Road Works</string>
+    <string name="map_layers_title">Map Appearance &amp; Details</string>
+    <string name="map_base_normal">Standard Map</string>
+    <string name="map_base_satellite">Satellite View</string>
+    <string name="map_base_terrain">Terrain View</string>
+    <string name="map_base_normal_desc">Clear street view for everyday travel</string>
+    <string name="map_base_satellite_desc">Aerial imagery across Kaunas</string>
+    <string name="map_base_terrain_desc">Elevation, parks, and river valleys</string>
+    <string name="map_overlay_vehicles">Live Vehicles (%1$d)</string>
+    <string name="map_overlay_stops">Transit Stops (%1$d)</string>
+    <string name="map_overlay_routes">Transit Routes</string>
+    <string name="map_overlay_eismo">Weather &amp; Road Info (%1$d)</string>
+    <string name="map_stale_banner">Showing recent timetable info (%1$d s ago)</string>
+    <string name="map_quota_banner">Showing saved timetable data to conserve network usage</string>
+    <string name="map_live_vehicles_count">%1$d active Kaunas vehicles</string>
+    <string name="map_my_location_cd">Center map on my location</string>
+    <string name="map_layers_cd">Open map appearance</string>
+    <string name="map_refresh_cd">Refresh live transit feeds</string>
+    <string name="map_location_denied">Location permission is off — centered on Kaunas city center. Enable location in Settings to show your position.</string>
+    <string name="map_plan_from_here">Plan from here</string>
+    <string name="map_plan_to_here">Plan to here</string>
+    <string name="map_star_stop">Save stop</string>
+    <string name="map_add_to_favourites">Add to Favourites</string>
+    <string name="map_saved_in_favourites">Saved in Favourites</string>
+    <string name="map_custom_location_title">Selected location</string>
+    <string name="map_place_coordinates">Kaunas • %1$.4f, %2$.4f</string>
+    <string name="map_loading">Loading Kaunas map…</string>
+    <string name="map_error_title">Map couldn\'t load</string>
+    <string name="map_error_body">Please check your internet connection and try loading the map again.</string>
+    <string name="map_retry">Retry</string>
+    <string name="map_attribution">© OpenStreetMap contributors • OpenFreeMap • VisiMarsrutai.lt • EismoInfo.lt</string>
+    <string name="map_attribution_satellite">EOxCloudless (CC BY-NC-SA 4.0) • © OpenStreetMap • VisiMarsrutai.lt</string>
+    <string name="map_attribution_terrain">© OpenStreetMap contributors • © OpenTopoMap • VisiMarsrutai.lt</string>
+    <string name="map_upcoming_departures">Upcoming departures</string>
+    <string name="map_no_departures">No upcoming departures available for this stop right now.</string>
+
+    <!-- Favourites -->
+    <string name="fav_title">Favourites</string>
+    <string name="fav_tab_places">Saved Places</string>
+    <string name="fav_tab_routes">Saved Journeys</string>
+    <string name="fav_add_place">Add Home / Work / Place</string>
+    <string name="fav_place_name_hint">Label (e.g. Home, KTU, Akropolis)</string>
+    <string name="fav_place_type_home">Home</string>
+    <string name="fav_place_type_work">Work</string>
+    <string name="fav_place_type_fav">Favourite</string>
+    <string name="fav_save">Save</string>
+    <string name="fav_cancel">Cancel</string>
+    <string name="fav_delete_cd">Remove from Favourites</string>
+    <string name="fav_empty_places">You haven\'t saved any places yet. Search for a place and tap the heart icon to save it.</string>
+    <string name="fav_find_place">Find a place</string>
+    <string name="fav_empty_routes">You haven\'t saved any journeys yet. Plan a journey and tap Save to bookmark it.</string>
+    <string name="fav_use_route">Plan</string>
+    <string name="fav_place_added_toast">Place added to Favourites</string>
+    <string name="fav_place_removed_toast">Place removed from Favourites</string>
+    <string name="fav_search_stops_hint">Search Kaunas stops…</string>
+
+    <!-- Alerts & Road Conditions -->
+    <string name="alerts_title">Transit &amp; Road Conditions</string>
+    <string name="alerts_filter_all">All</string>
+    <string name="alerts_filter_weather">Road Weather</string>
+    <string name="alerts_filter_hazards">Restrictions</string>
+    <string name="alerts_filter_transit">Transit</string>
+    <string name="alerts_empty">No active alerts match your filter.</string>
+    <string name="alerts_source_eismo_weather">Road weather information</string>
+    <string name="alerts_source_eismo_hazard">Road restriction notice</string>
+    <string name="alerts_source_meteo">Weather forecast</string>
+    <string name="alerts_source_gtfs">Live transit update</string>
+    <string name="alerts_view_on_map">View on map</string>
+    <string name="alerts_air_surface">Air %1$s°C • Surface %2$s°C • %3$s</string>
+
+    <!-- Profile, Settings, Language & About -->
+    <string name="profile_title">Profile &amp; Settings</string>
+    <string name="profile_sign_out">Sign Out</string>
+    <string name="profile_language">Language / Kalba</string>
+    <string name="profile_lang_en">English</string>
+    <string name="profile_lang_lt">Lietuvių</string>
+    <string name="profile_default_layer">Map Appearance</string>
+    <string name="profile_cache_stats">Data Usage</string>
+    <string name="profile_updates_today">Data updates today: %1$d</string>
+    <string name="profile_last_updated">Last updated: %1$s</string>
+    <string name="profile_not_updated_yet">Not updated yet</string>
+    <string name="profile_updated_just_now">Just now</string>
+    <string name="profile_updated_at">Today at %1$s</string>
+    <string name="profile_refresh_settings_title">Data refresh settings</string>
+    <string name="profile_refresh_settings_body">Updates are controlled automatically to avoid unnecessary mobile data usage.</string>
+    <string name="profile_cache_detail">Upstream polls today: %1$d / %2$d • Last sync: %3$s</string>
+    <string name="profile_backend_mode_direct">Mode: In-app TTL cache (60s foreground guard)</string>
+    <string name="profile_backend_mode_proxy">Mode: Centralised OTP2 Proxy (%1$s)</string>
+    <string name="profile_about_title">About KaunasGo</string>
+    <string name="profile_about_body">KaunasGo helps you plan public transport journeys, follow live buses and trolleybuses, and view weather and road information across Kaunas and Lithuania.</string>
+    <string name="profile_tech_title">Technical Information</string>
+    <string name="profile_tech_sources">Data sources: Transport timetable and live vehicle information (VisiMarsrutai.lt GTFS/GTFS-RT), weather and road information (EismoInfo.lt JSON with Meteo.lt fallback), and OpenStreetMap via MapLibre.</string>
+</resources>

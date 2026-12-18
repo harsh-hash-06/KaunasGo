@@ -1,0 +1,162 @@
+{
+  "entities": {
+    "SavedPlace": {
+      "title": "SavedPlace",
+      "description": "User-saved transit location such as Home, Work, or a favourite Kaunas/Lithuania stop.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "placeType": {
+          "type": "string",
+          "enum": ["HOME", "WORK", "FAVOURITE"],
+          "description": "Category of saved place."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the saved place or stop."
+        },
+        "address": {
+          "type": "string",
+          "description": "Human-readable street or stop description."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "WGS84 latitude."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "WGS84 longitude."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "placeType", "name", "address", "latitude", "longitude", "createdAt", "updatedAt"]
+    },
+    "FavouriteRoute": {
+      "title": "FavouriteRoute",
+      "description": "User-saved origin-to-destination public transport journey pair.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "originName": {
+          "type": "string",
+          "description": "Origin label."
+        },
+        "originLat": {
+          "type": "number",
+          "description": "Origin WGS84 latitude."
+        },
+        "originLon": {
+          "type": "number",
+          "description": "Origin WGS84 longitude."
+        },
+        "destinationName": {
+          "type": "string",
+          "description": "Destination label."
+        },
+        "destinationLat": {
+          "type": "number",
+          "description": "Destination WGS84 latitude."
+        },
+        "destinationLon": {
+          "type": "number",
+          "description": "Destination WGS84 longitude."
+        },
+        "routeSummary": {
+          "type": "string",
+          "description": "Short route line/duration label."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "originName",
+        "originLat",
+        "originLon",
+        "destinationName",
+        "destinationLat",
+        "destinationLon",
+        "routeSummary",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user preferences synced in Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "User email."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "lt"],
+          "description": "App language preference."
+        },
+        "defaultMapLayer": {
+          "type": "string",
+          "enum": ["NORMAL", "SATELLITE", "TERRAIN"],
+          "description": "Preferred MapLibre base layer."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "email", "preferredLanguage", "defaultMapLayer", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/saved_places/{placeId}": {
+      "schema": { "$ref": "#/entities/SavedPlace" },
+      "description": "User-owned Home, Work, and favourite stops."
+    },
+    "/users/{userId}/favourite_routes/{favId}": {
+      "schema": { "$ref": "#/entities/FavouriteRoute" },
+      "description": "User-owned favourite journey pairs."
+    },
+    "/users/{userId}/profile/{docId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User-owned profile and synced map/language preferences."
+    }
+  }
+}

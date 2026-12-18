@@ -1,0 +1,32 @@
+{
+  "routingDefaults": {
+    "walkSpeed": 1.33,
+    "transferSlack": 120,
+    "boardSlack": 60,
+    "alightSlack": 30,
+    "maxTransfers": 3
+  },
+  "updaters": [
+    {
+      "type": "vehicle-positions",
+      "frequencySec": 60,
+      "sourceType": "gtfs-http",
+      "url": "https://www.visimarsrutai.lt/gtfs-realtime/vehicle_positions.pb",
+      "feedId": "kaunas"
+    },
+    {
+      "type": "stop-time-updater",
+      "frequencySec": 90,
+      "sourceType": "gtfs-http",
+      "url": "https://www.visimarsrutai.lt/gtfs-realtime/trip_updates.pb",
+      "feedId": "kaunas"
+    },
+    {
+      "type": "real-time-alerts",
+      "frequencySec": 300,
+      "sourceType": "gtfs-http",
+      "url": "https://www.visimarsrutai.lt/gtfs-realtime/service_alerts.pb",
+      "feedId": "kaunas"
+    }
+  ]
+}

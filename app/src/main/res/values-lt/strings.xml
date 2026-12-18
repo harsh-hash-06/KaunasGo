@@ -1,0 +1,206 @@
+<resources>
+    <string name="app_name">KaunasGo</string>
+
+    <!-- Navigacija -->
+    <string name="nav_plan">Planuoti</string>
+    <string name="nav_map">Žemėlapis</string>
+    <string name="nav_favourites">Mėgstami</string>
+    <string name="nav_alerts">Įspėjimai</string>
+    <string name="nav_profile">Profilis</string>
+
+    <!-- Autentifikavimas -->
+    <string name="auth_title">KaunasGo</string>
+    <string name="auth_subtitle">Kauno ir Lietuvos viešasis transportas gyvai, maršrutų planavimas ir eismo sąlygos.</string>
+    <string name="auth_gate_notice">Prisijunkite per Google arba el. paštu, kad matytumėte gyvus transporto duomenis, planuotumėte keliones ir išsaugotumėte vietas.</string>
+    <string name="auth_sign_in_google">Prisijungti su Google</string>
+    <string name="auth_tab_sign_in">Prisijungti</string>
+    <string name="auth_tab_register">Registruotis</string>
+    <string name="auth_email_label">El. pašto adresas</string>
+    <string name="auth_password_label">Slaptažodis</string>
+    <string name="auth_confirm_password_label">Pakartokite slaptažodį</string>
+    <string name="auth_sign_in_email">Prisijungti el. paštu</string>
+    <string name="auth_create_account">Sukurti paskyrą</string>
+    <string name="auth_forgot_password">Pamiršote slaptažodį?</string>
+    <string name="auth_reset_sent">Slaptažodžio atkūrimo nuoroda išsiųsta į %1$s.</string>
+    <string name="auth_verification_sent">Patvirtinimo laiškas išsiųstas. Patikrinkite savo el. paštą.</string>
+    <string name="auth_error_invalid_email">Įveskite teisingą el. pašto adresą.</string>
+    <string name="auth_error_short_password">Slaptažodis turi būti bent 8 simbolių.</string>
+    <string name="auth_error_weak_password">Pasirinkite stipresnį slaptažodį iš bent 8 simbolių.</string>
+    <string name="auth_error_password_mismatch">Slaptažodžiai nesutampa.</string>
+    <string name="auth_error_wrong_credentials">Neteisingas el. paštas arba slaptažodis. Patikrinkite duomenis ir bandykite dar kartą.</string>
+    <string name="auth_error_user_not_found">Nepavyko rasti paskyros su šiuo el. paštu. Pirmiausia užsiregistruokite.</string>
+    <string name="auth_error_user_disabled">Ši paskyra šiuo metu nepasiekiama. Susisiekite su pagalba.</string>
+    <string name="auth_error_email_in_use">Paskyra su šiuo el. paštu jau egzistuoja. Pabandykite prisijungti.</string>
+    <string name="auth_error_too_many_requests">Per daug nesėkmingų bandymų. Palaukite kelias minutes ir bandykite dar kartą.</string>
+    <string name="auth_error_network">Nepavyko prisijungti. Patikrinkite interneto ryšį ir bandykite dar kartą.</string>
+    <string name="auth_error_email_not_enabled">Prisijungimas el. paštu šiuo metu nepasiekiamas. Prisijunkite per Google arba susisiekite su pagalba.</string>
+    <string name="auth_error_cancelled">Prisijungimas atšauktas. Bandykite dar kartą.</string>
+    <string name="auth_error_generic">Šiuo metu nepavyko prisijungti. Bandykite dar kartą.</string>
+    <string name="auth_privacy_note">Gyvi transporto ir kelionių duomenys įkeliami saugiai po prisijungimo.</string>
+    <string name="auth_password_show_cd">Rodyti slaptažodį</string>
+    <string name="auth_password_hide_cd">Slėpti slaptažodį</string>
+
+    <!-- Kelionės paieška (1 ekranas) -->
+    <string name="search_open_map">Atverti žemėlapį</string>
+    <string name="search_origin_label">Išvykimo vieta</string>
+    <string name="search_destination_label">Tikslas</string>
+    <string name="search_my_location">Mano vieta (Kaunas)</string>
+    <string name="search_choose_destination">Pasirinkite stotelę arba vietą</string>
+    <string name="search_saved_places">Išsaugotos vietos</string>
+    <string name="search_departure">Išvykimas</string>
+    <string name="search_arrival">Atvykimas</string>
+    <string name="search_now">Dabar</string>
+    <string name="search_plus_5m">+5 min</string>
+    <string name="search_plus_10m">+10 min</string>
+    <string name="search_plus_15m">+15 min</string>
+    <string name="search_plan_journey">PLANUOTI KELIONĘ</string>
+    <string name="search_favourites">MĖGSTAMI</string>
+    <string name="search_swap_cd">Sukeisti išvykimą ir tikslą</string>
+    <string name="search_clear_cd">Išvalyti vietą</string>
+    <string name="search_home_label">Namai</string>
+    <string name="search_work_label">Darbas</string>
+    <string name="search_no_saved_places">Išsaugokite Namus arba Darbą skiltyje Mėgstami.</string>
+    <string name="search_select_destination_prompt">Pasirinkite kelionės tikslą.</string>
+
+    <!-- Vietos pasirinkimas -->
+    <string name="picker_title">Pasirinkite vietą</string>
+    <string name="picker_hint">Ieškokite Kauno stotelių, maršrutų ar gatvių</string>
+    <string name="picker_use_current">Naudoti dabartinę GPS vietą</string>
+    <string name="picker_recent">Dažnos Kauno stotelės</string>
+    <string name="picker_empty">Nerasta atitinkančių Kauno stotelių.</string>
+    <string name="picker_back_cd">Grįžti atgal</string>
+
+    <!-- Kelionės rezultatai (2 ekranas) -->
+    <string name="results_edit_route">Keisti maršrutą</string>
+    <string name="results_arrives_in">Atvyksta po:</string>
+    <string name="results_min_unit">min</string>
+    <string name="results_leaves_at">Išvyksta %1$s</string>
+    <string name="results_arrives_at">Atvyksta %1$s</string>
+    <string name="results_transfers_zero">Tiesioginis</string>
+    <string name="results_transfers_count">%1$d persėdimai</string>
+    <string name="results_transfers_one">1 persėdimas</string>
+    <string name="results_walk_distance">Eiti %1$dm</string>
+    <string name="results_duration_total">Iš viso %1$d min</string>
+    <string name="results_badge_live">GYVAI</string>
+    <string name="results_badge_scheduled">Pagal grafiką</string>
+    <string name="results_loading">Skaičiuojami geriausi Kauno maršrutai…</string>
+    <string name="results_empty">Šiai krypčiai maršrutų nerasta. Pabandykite kitą stotelę ar laiką.</string>
+    <string name="results_retry">Bandyti dar kartą</string>
+    <string name="results_save_favourite">Išsaugoti kelionę</string>
+    <string name="results_saved_toast">Išsaugota prie mėgstamų</string>
+
+    <!-- Kelionės detalės (3 ekranas) -->
+    <string name="details_start">Pradžia</string>
+    <string name="details_walk_meters">Eikite %1$dm</string>
+    <string name="details_about_min">Apie %1$d min</string>
+    <string name="details_bus_stop">Autobusų stotelė</string>
+    <string name="details_trolley_stop">Troleibusų stotelė</string>
+    <string name="details_bus_line">Autobusas %1$s</string>
+    <string name="details_trolley_line">Troleibusas %1$s</string>
+    <string name="details_towards">Kryptis: %1$s</string>
+    <string name="details_stops_count">%1$d stotelės</string>
+    <string name="details_exit_stop">Išlipimas</string>
+    <string name="details_destination">Tikslas</string>
+    <string name="details_walk_estimate_tag">Ėjimo įvertis</string>
+    <string name="details_live_tag">Prognozė (gyvai)</string>
+    <string name="details_scheduled_tag">Tvarkaraštis</string>
+
+    <!-- Žemėlapis ir filtravimas -->
+    <string name="map_search_hint">Ieškokite stotelių, vietų ar maršrutų…</string>
+    <string name="map_filter_all">Visi</string>
+    <string name="map_filter_bus">Autobusai</string>
+    <string name="map_filter_trolley">Troleibusai</string>
+    <string name="map_filter_weather">Oro stotys</string>
+    <string name="map_filter_restrictions">Kelių darbai</string>
+    <string name="map_layers_title">Žemėlapio išvaizda ir detalės</string>
+    <string name="map_base_normal">Standartinis žemėlapis</string>
+    <string name="map_base_satellite">Palydovinis vaizdas</string>
+    <string name="map_base_terrain">Reljefo vaizdas</string>
+    <string name="map_base_normal_desc">Aiškus gatvių vaizdas kasdienėms kelionėms</string>
+    <string name="map_base_satellite_desc">Palydovinės Kauno nuotraukos</string>
+    <string name="map_base_terrain_desc">Reljefas, parkai ir upių slėniai</string>
+    <string name="map_overlay_vehicles">Transportas gyvai (%1$d)</string>
+    <string name="map_overlay_stops">Stotelės (%1$d)</string>
+    <string name="map_overlay_routes">Maršrutų linijos</string>
+    <string name="map_overlay_eismo">Orų ir kelių informacija (%1$d)</string>
+    <string name="map_stale_banner">Rodomi neseniai atnaujinti duomenys (prieš %1$d s)</string>
+    <string name="map_quota_banner">Rodomi išsaugoti tvarkaraščio duomenys, kad būtų taupomi tinklo resursai</string>
+    <string name="map_live_vehicles_count">%1$d aktyvių Kauno priemonių</string>
+    <string name="map_my_location_cd">Centruoti žemėlapį mano vietoje</string>
+    <string name="map_layers_cd">Atverti žemėlapio išvaizdą</string>
+    <string name="map_refresh_cd">Atnaujinti gyvus duomenis</string>
+    <string name="map_location_denied">Vietos leidimas išjungtas — rodomas Kauno centras. Suteikite leidimą nustatymuose, kad matytumėte savo vietą.</string>
+    <string name="map_plan_from_here">Planuoti iš čia</string>
+    <string name="map_plan_to_here">Planuoti čia</string>
+    <string name="map_star_stop">Išsaugoti stotelę</string>
+    <string name="map_add_to_favourites">Pridėti į mėgstamus</string>
+    <string name="map_saved_in_favourites">Išsaugota mėgstamuose</string>
+    <string name="map_custom_location_title">Pasirinkta vieta</string>
+    <string name="map_place_coordinates">Kaunas • %1$.4f, %2$.4f</string>
+    <string name="map_loading">Įkeliamas Kauno žemėlapis…</string>
+    <string name="map_error_title">Nepavyko įkelti žemėlapio</string>
+    <string name="map_error_body">Patikrinkite interneto ryšį ir bandykite įkelti žemėlapį dar kartą.</string>
+    <string name="map_retry">Bandyti dar kartą</string>
+    <string name="map_attribution">© OpenStreetMap bendruomenė • OpenFreeMap • VisiMarsrutai.lt • EismoInfo.lt</string>
+    <string name="map_attribution_satellite">EOxCloudless (CC BY-NC-SA 4.0) • © OpenStreetMap • VisiMarsrutai.lt</string>
+    <string name="map_attribution_terrain">© OpenStreetMap bendruomenė • © OpenTopoMap • VisiMarsrutai.lt</string>
+    <string name="map_upcoming_departures">Artimiausi išvykimai</string>
+    <string name="map_no_departures">Šiai stotelei išvykimų šiuo metu nėra.</string>
+
+    <!-- Mėgstami -->
+    <string name="fav_title">Mėgstami</string>
+    <string name="fav_tab_places">Išsaugotos vietos</string>
+    <string name="fav_tab_routes">Išsaugotos kelionės</string>
+    <string name="fav_add_place">Pridėti Namus / Darbą / vietą</string>
+    <string name="fav_place_name_hint">Pavadinimas (pvz., Namai, KTU, Akropolis)</string>
+    <string name="fav_place_type_home">Namai</string>
+    <string name="fav_place_type_work">Darbas</string>
+    <string name="fav_place_type_fav">Mėgstama</string>
+    <string name="fav_save">Išsaugoti</string>
+    <string name="fav_cancel">Atšaukti</string>
+    <string name="fav_delete_cd">Pašalinti iš mėgstamų</string>
+    <string name="fav_empty_places">Dar neišsaugojote jokių vietų. Ieškokite vietos ir paspauskite širdelės piktogramą, kad ją išsaugotumėte.</string>
+    <string name="fav_find_place">Rasti vietą</string>
+    <string name="fav_empty_routes">Dar neišsaugojote jokių kelionių. Suplanuokite kelionę ir paspauskite Išsaugoti.</string>
+    <string name="fav_use_route">Planuoti</string>
+    <string name="fav_place_added_toast">Vieta pridėta į mėgstamus</string>
+    <string name="fav_place_removed_toast">Vieta pašalinta iš mėgstamų</string>
+    <string name="fav_search_stops_hint">Ieškoti Kauno stotelių…</string>
+
+    <!-- Įspėjimai ir kelių informacija -->
+    <string name="alerts_title">Eismo ir transporto sąlygos</string>
+    <string name="alerts_filter_all">Visi</string>
+    <string name="alerts_filter_weather">Oro stotys</string>
+    <string name="alerts_filter_hazards">Ribojimai</string>
+    <string name="alerts_filter_transit">Transportas</string>
+    <string name="alerts_empty">Pagal pasirinktą filtrą įspėjimų nėra.</string>
+    <string name="alerts_source_eismo_weather">Kelių orų informacija</string>
+    <string name="alerts_source_eismo_hazard">Kelių ribojimų pranešimas</string>
+    <string name="alerts_source_meteo">Orų prognozė</string>
+    <string name="alerts_source_gtfs">Gyvas transporto pranešimas</string>
+    <string name="alerts_view_on_map">Rodyti žemėlapyje</string>
+    <string name="alerts_air_surface">Oras %1$s°C • Danga %2$s°C • %3$s</string>
+
+    <!-- Profilis ir nustatymai -->
+    <string name="profile_title">Profilis ir nustatymai</string>
+    <string name="profile_sign_out">Atsijungti</string>
+    <string name="profile_language">Kalba / Language</string>
+    <string name="profile_lang_en">English</string>
+    <string name="profile_lang_lt">Lietuvių</string>
+    <string name="profile_default_layer">Žemėlapio išvaizda</string>
+    <string name="profile_cache_stats">Duomenų naudojimas</string>
+    <string name="profile_updates_today">Šiandienos duomenų atnaujinimai: %1$d</string>
+    <string name="profile_last_updated">Paskutinį kartą atnaujinta: %1$s</string>
+    <string name="profile_not_updated_yet">Dar neatnaujinta</string>
+    <string name="profile_updated_just_now">Ką tik</string>
+    <string name="profile_updated_at">Šiandien %1$s</string>
+    <string name="profile_refresh_settings_title">Duomenų atnaujinimo nustatymai</string>
+    <string name="profile_refresh_settings_body">Atnaujinimai valdomi automatiškai, kad būtų išvengta nereikalingo mobiliųjų duomenų naudojimo.</string>
+    <string name="profile_cache_detail">Šiandien užklausų: %1$d / %2$d • Atnaujinta: %3$s</string>
+    <string name="profile_backend_mode_direct">Režimas: Vidinė TTL talpykla (60s apsauga)</string>
+    <string name="profile_backend_mode_proxy">Režimas: Centralizuotas OTP2 serveris (%1$s)</string>
+    <string name="profile_about_title">Apie KaunasGo</string>
+    <string name="profile_about_body">KaunasGo padeda planuoti keliones viešuoju transportu, stebėti autobusus ir troleibusus gyvai bei matyti orų ir kelių informaciją Kaune ir Lietuvoje.</string>
+    <string name="profile_tech_title">Techninė informacija</string>
+    <string name="profile_tech_sources">Šaltiniai: Transporto tvarkaraščių ir gyvų transporto priemonių informacija (VisiMarsrutai.lt GTFS/GTFS-RT), orų ir kelių informacija (EismoInfo.lt JSON su Meteo.lt atsarginiu šaltiniu) ir OpenStreetMap per MapLibre.</string>
+</resources>

@@ -1,0 +1,4 @@
+{$DOMAIN_OR_IP:localhost} {
+    encode gzip
+    reverse_proxy proxy:8000
+}
