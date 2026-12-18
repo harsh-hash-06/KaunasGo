@@ -252,7 +252,7 @@ class TransitRepository(
                 }
 
                 // Fallback or supplemental Meteo.lt JSON forecast if Eismo Info stations returned empty
-                if (stations.isEmpty() || budgetTracker.shouldFetch("meteo", 900_000L, force)) {
+                if (stations.isEmpty() && budgetTracker.tryReserveSlot("meteo", 900_000L, force)) {
                     runCatching {
                         val meta = budgetTracker.getMeta("meteo")
                         val r = api.getDirectMeteoKaunas(meta.etag, meta.lastModified)

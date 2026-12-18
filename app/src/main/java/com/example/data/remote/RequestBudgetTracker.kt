@@ -63,9 +63,7 @@ class RequestBudgetTracker(
             if (isBudgetExhausted()) return@withLock false
             val meta = getMeta(feedKey)
             if (nowMs < meta.circuitOpenUntilMs) return@withLock false
-            val cooldown = if (force) minOf(15_000L, effectiveTtlMs(baseTtlMs)) else effectiveTtlMs(baseTtlMs)
-            val allowed = meta.lastFetchMs == 0L || (nowMs - meta.lastFetchMs) >= cooldown
-            if (allowed) {
+            if (force || meta.lastFetchMs == 0L || (nowMs - meta.lastFetchMs) >= effectiveTtlMs(baseTtlMs)) {
                 meta.lastFetchMs = nowMs
                 val newCount = (_pollsToday.value + 1).coerceAtMost(dailyCap)
                 _pollsToday.value = newCount

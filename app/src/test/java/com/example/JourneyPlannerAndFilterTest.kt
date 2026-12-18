@@ -31,7 +31,9 @@ import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -225,6 +227,14 @@ class JourneyPlannerAndFilterTest {
         }
         val mockAuth = com.google.firebase.auth.FirebaseAuth.getInstance()
 
+        // Ensure no authenticated user to test the auth-required security gate.
+        try {
+            mockAuth.signOut()
+        } catch (e: Exception) {
+            // Ignore - already signed out
+        }
+        assertNull("Auth state must be null for this test", mockAuth.currentUser)
+
         val interceptor = AuthTokenInterceptor(mockAuth)
         var thrown = false
         val dummyChain = object : okhttp3.Interceptor.Chain {
@@ -255,10 +265,20 @@ class JourneyPlannerAndFilterTest {
             com.google.firebase.FirebaseApp.initializeApp(context)
         }
         val auth = com.google.firebase.auth.FirebaseAuth.getInstance()
+
+        // Deterministically sign in anonymously (now enabled in Firebase Console);
+        // fail explicitly if auth setup does not yield a user.
         if (auth.currentUser == null) {
-            runCatching {
-                com.google.android.gms.tasks.Tasks.await(auth.signInAnonymously())
+            try {
+                withContext(Dispatchers.IO) {
+                    com.google.android.gms.tasks.Tasks.await(auth.signInAnonymously())
+                }
+            } catch (e: Exception) {
+                throw IllegalStateException("Firebase anonymous sign-in failed: ${e.message}")
             }
+        }
+        if (auth.currentUser == null) {
+            throw IllegalStateException("Firebase anonymous sign-in succeeded but currentUser is null")
         }
 
         val db = Room.inMemoryDatabaseBuilder(context, KaunasGoDatabase::class.java)
@@ -290,37 +310,40 @@ class JourneyPlannerAndFilterTest {
         fakeApi.vehicleResponse = retrofit2.Response.success(listOf(v1))
         fakeApi.stopTimeUpdateResponse = retrofit2.Response.success(listOf(u1))
 
-        if (auth.currentUser != null) {
-            val res1 = repo.refreshVehiclesAndUpdates(force = true)
-            assertTrue(res1.isSuccess)
-            val list1 = repo.liveVehicles.value
-            assertEquals(1, list1.size)
-            assertEquals("KAU501", list1[0].licensePlate)
-            assertEquals(60, list1[0].delaySeconds)
+        val res1 = repo.refreshVehiclesAndUpdates(force = true)
+        assertTrue(res1.isSuccess)
+        val list1 = repo.liveVehicles.value
+        assertEquals(1, list1.size)
+        assertEquals("KAU501", list1[0].licensePlate)
+        assertEquals(60, list1[0].delaySeconds)
 
-            // Step 2: HTTP 304 Not Modified response for vehicle positions, and new 180s delay for trip updates
-            val notModifiedResponse = retrofit2.Response.error<List<com.example.data.model.VisiVehicleDto>>(
-                304,
-                okhttp3.ResponseBody.create(null, ""),
-            )
-            val u2 = com.example.data.model.VisiStopUpdateDto(
-                entityId = "e1",
-                stopId = "62_2549",
-                arrDelay = 180,
-                dptDelay = 180,
-            )
-            fakeApi.vehicleResponse = notModifiedResponse
-            fakeApi.stopTimeUpdateResponse = retrofit2.Response.success(listOf(u2))
+        // Step 2: HTTP 304 Not Modified response for vehicle positions, and new 180s delay for trip updates
+        val raw304 = okhttp3.Response.Builder()
+            .code(304)
+            .message("Not Modified")
+            .request(okhttp3.Request.Builder().url("https://example.com").build())
+            .protocol(okhttp3.Protocol.HTTP_1_1)
+            .body(okhttp3.ResponseBody.create(null, ""))
+            .build()
+        val notModifiedResponse = buildResponse(304, emptyList<com.example.data.model.VisiVehicleDto>(), raw304)
+        val u2 = com.example.data.model.VisiStopUpdateDto(
+            entityId = "e1",
+            stopId = "62_2549",
+            arrDelay = 180,
+            dptDelay = 180,
+        )
+        fakeApi.vehicleResponse = notModifiedResponse
+        fakeApi.stopTimeUpdateResponse = retrofit2.Response.success(listOf(u2))
 
-            val res2 = repo.refreshVehiclesAndUpdates(force = true)
-            assertTrue(res2.isSuccess)
-            val list2 = repo.liveVehicles.value
-            // Cached vehicle must NOT be erased:
-            assertEquals(1, list2.size)
-            assertEquals("KAU501", list2[0].licensePlate)
-            // Stop delay must be updated to 180s from the new trip update response:
-            assertEquals(180, list2[0].delaySeconds)
-        }
+        val res2 = repo.refreshVehiclesAndUpdates(force = true)
+        assertTrue(res2.isSuccess)
+        val list2 = repo.liveVehicles.value
+        // Cached vehicle must NOT be erased:
+        assertEquals(1, list2.size)
+        assertEquals("KAU501", list2[0].licensePlate)
+        // Stop delay must be updated to 180s from the new trip update response:
+        assertEquals(180, list2[0].delaySeconds)
+
         db.close()
     }
 }
@@ -362,4 +385,16 @@ private class FakeTransitApiService : TransitApiService {
 
     override suspend fun planViaProxy(request: com.example.data.model.BackendPlanRequestDto): com.example.data.model.BackendPlanResponseDto =
         com.example.data.model.BackendPlanResponseDto()
+}
+
+/**
+ * Constructs a Retrofit Response with an arbitrary HTTP code (including 304)
+ * using reflection, since Retrofit's public builders only allow 2xx (success)
+ * or >=400 (error).
+ */
+private fun <T : Any> buildResponse(code: Int, body: T?, rawResponse: okhttp3.Response): retrofit2.Response<T> {
+    val ctor = retrofit2.Response::class.java.declaredConstructors
+        .first { it.parameterCount == 3 }
+    ctor.isAccessible = true
+    return ctor.newInstance(rawResponse, body, rawResponse.body) as retrofit2.Response<T>
 }

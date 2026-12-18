@@ -27,8 +27,8 @@ KaunasGo provides transit users in Kaunas with an interface for planning journey
 
 ### Key Capabilities
 - **Bilingual Place & Stop Search:** Search for transit stops and Kaunas landmarks in English or Lithuanian with diacritic-insensitive matching and alias resolution (e.g. searching "Kauno pilis", "Kaunas Castle", "Soboras", or "Soboras church").
-- **Transit Journey Planning:** Find direct and 1-transfer routes (bus and trolleybus) between any origin and destination in Kaunas with step-by-step walk and transit legs, departure/arrival time targeting, and **implemented real-time delay handling**; **successful live production API responses and live data displayed on MapLibre have not been conclusively verified.**
-- **Interactive Map Visualization:** View vector and raster map layers powered by MapLibre Native SDK with OpenFreeMap, EOX, and OpenTopoMap tile services, showing user location, public transport stops, vehicle marker overlys (implemented positions; live production data populating them has not been conclusively verified), and road alert polylines.
+- **Transit Journey Planning:** Find direct and 1-transfer routes (bus and trolleybus) between any origin and destination in Kaunas with step-by-step walk and transit legs, departure/arrival time targeting, and implemented real-time delay handling; successful live production API responses and live data displayed on MapLibre have not been conclusively verified.
+- **Interactive Map Visualization:** View vector and raster map layers powered by MapLibre Native SDK with OpenFreeMap, EOX, and OpenTopoMap tile services, showing user location, public transport stops, vehicle marker overlays (implemented positions; live production data populating them has not been conclusively verified), and road alert polylines.
 - **External Data Integration:** Monitor vehicle positions, stop delay updates (VisiMarsrutai.lt), road weather station telemetry (Eismo Info / LAKD), and weather forecasts (Meteo.lt / LHMT). *These are implemented client-side integrations; live production responses have not been conclusively verified.*
 - **Authentication & User Profiles:** Account management using Firebase Authentication (Email/Password & Google Sign-In via Android Credential Manager).
 - **Cloud & Local Favourites Sync:** Store saved places and favourite routes locally in Room database with cloud synchronization to Firebase Firestore (`users/{userId}/saved_places`); synchronization is implemented in code and tested manually in emulator, **but cross-device synchronization has not been independently verified.**
@@ -84,7 +84,7 @@ KaunasGo follows the **Unidirectional Data Flow (UDF)** and **Repository pattern
 | **Network** | Retrofit 2 + Moshi + OkHttp 3 | REST API consumption, JSON parsing, custom interceptors |
 | **Maps** | MapLibre Native SDK | High-performance OpenGL map rendering with tile services |
 | **Auth** | Firebase Auth + Credential Manager | User sign-in, Google Sign-In (`googleid`), session state |
-| **Cloud DB** | Firebase Firestore | Cloud synchronization with Firebase Firestore (`users/{userId}/saved_places`) is implemented in code and tested manually in emulator; **automated verification of cross-device synchronization is not claimed.** |
+| **Cloud DB** | Firebase Firestore | Cloud synchronization with Firebase Firestore (`users/{userId}/saved_places`) is implemented in code and tested manually in emulator; **automated verification of cross-device synchronization is not claimed.**
 | **Testing** | JUnit 4 + Robolectric + Compose Test | Unit testing, UI component verification, API parsing tests |
 
 ---
@@ -199,8 +199,8 @@ KaunasGo integrates with three primary public data feeds via Retrofit:
 - **Live-Verification Limitation:** Successful live production API responses and live data displayed on MapLibre markers have not been conclusively verified against live production endpoints.
 
 ### Per-Device Request Budget System (`RequestBudgetTracker`)
-- **Local Per-Device Cap:** Hard ceiling of 3,000 HTTP requests per day tracked locally on each device via `UserPreferencesStore`. This is a client-side quota controller to protect battery life and prevent individual client request flooding, not a server-side global limit.
-- **Conditional HTTP Requests:** Sends `If-None-Match` (ETag) and `If-Modified-Since` (Last-Modified) headers; processes `304 Not Modified` responses.
+- **Local Per-Device Cap:** Hard ceiling of 3,000 HTTP requests per day tracked locally on each device via `UserPreferencesStore`. This is a client-side quota controller to protect battery life and prevent individual client request flooding, **not a server-wide or provider-wide limit**.
+- **Conditional HTTP Requests:** Sends `If-None-Match` (ETag) and `If-Modified-Since` (Last-Modified) headers; processes `304 Not Modified` responses by retaining cached vehicle data and refreshing trip updates.
 - **Adaptive Polling TTL:** Automatically scales polling intervals from 60 seconds up to 240 seconds as local daily quota usage exceeds 80% and 95%.
 - **Circuit Breaker:** Opens circuit for up to 15 minutes after 3 consecutive network failures to avoid hammering failing endpoints.
 
@@ -328,7 +328,7 @@ kaunasgo/
         │   │       ├── results/           # Journey search results screen
         │   │       ├── search/            # Origin/destination picker screen
         │   │       └── theme/             # Color, Typography, Shapes
-        │   └── res/                       # Drawables, layouts, bilingual strings
+        │       ├── res/                       # Drawables, layouts, bilingual strings
         │       ├── values/strings.xml     # English string resources
         │       └── values-lt/strings.xml  # Lithuanian string resources
         └── test/
@@ -369,6 +369,8 @@ To ensure complete technical transparency, the table below outlines the exact ve
 - **Firebase Configuration Security:**
   - `app/google-services.json` contains public client configuration data (App ID, Project ID). Sensitive private keys and service account credentials are **never** stored in the Android app package.
   - Developers configuring their own instance should copy `.env.example` to `.env` and supply their own Firebase project configuration files without committing secrets.
+
+**GitHub Secret Scanning alert (documented):** After publication, GitHub detected a `google_api_key` in `app/google-services.json` in the initial commit. The key was an Android key (auto created by Firebase) with application restrictions set to None. The GitHub alert remains open; see section 9 of the session summary for disposition.
 
 ---
 
